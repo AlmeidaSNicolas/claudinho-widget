@@ -2,8 +2,8 @@
 import AppKit
 
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/AppIcon.iconset")
-let ink = NSColor(red: 0.16, green: 0.16, blue: 0.16, alpha: 1)
-let paper = NSColor(red: 0.91, green: 0.90, blue: 0.87, alpha: 1)
+let ink = NSColor(red: 0.08, green: 0.10, blue: 0.22, alpha: 1)
+let paper = NSColor(red: 0.96, green: 0.93, blue: 0.83, alpha: 1)
 let clay = NSColor(red: 0.85, green: 0.47, blue: 0.34, alpha: 1)   // corpo do Claudinho
 
 func icon(_ side: CGFloat) -> NSBitmapImageRep {

@@ -243,7 +243,7 @@ struct Panel: View {
         HStack(spacing: 0) {
             // Lado escuro: Claudinho + relógio
             VStack(alignment: .leading, spacing: 10) {
-                Caption(text: "Claude Code", color: paper.opacity(0.7))
+                Caption(text: "Claude Code", color: gold)
                 Spacer(minLength: 0)
                 ChefView(ticker: m.ticker, state: state)
                 VStack(alignment: .leading, spacing: 2) {
@@ -252,7 +252,7 @@ struct Panel: View {
                 }
                 Spacer(minLength: 0)
                 TimelineView(.everyMinute) { ctx in
-                    Text(Fmt.time(ctx.date)).font(.system(size: 38, weight: .bold, design: .rounded)).foregroundStyle(paper)
+                    Text(Fmt.time(ctx.date)).font(.system(size: 38, weight: .bold, design: .rounded)).foregroundStyle(gold)
                 }
             }
             .padding(16)
@@ -266,7 +266,7 @@ struct Panel: View {
                     Text("▸ \(m.toolName ?? (state == .thinking ? "pensando…" : "nada no fogo"))").font(.system(size: 11, weight: .bold, design: .monospaced))
                     Text(m.toolDetail ?? "").font(.system(size: 11, design: .monospaced)).lineLimit(1).truncationMode(.tail)
                 }
-                .foregroundStyle(paper)
+                .foregroundStyle(gold)
                 .padding(.horizontal, 8).padding(.vertical, 5)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(ink, in: RoundedRectangle(cornerRadius: 3))
@@ -386,7 +386,7 @@ struct ChefView: View {
     @ObservedObject var ticker: Ticker
     let state: ChefState
     var body: some View {
-        Image(nsImage: Sprites.image(state, frame: ticker.frame, pixel: 5, color: NSColor(paper), template: false))
+        Image(nsImage: Sprites.image(state, frame: ticker.frame, pixel: 5, color: NSColor(gold), template: false))
             .interpolation(.none)
     }
 }

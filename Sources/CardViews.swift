@@ -60,7 +60,7 @@ struct Chef: View {
     var frame = 0
     var body: some View {
         SpriteShape(grid: Sprites.grid(state, frame: frame))
-            .fill(paper)
+            .fill(gold)
             .frame(width: CGFloat(Sprites.width) * pixel, height: CGFloat(Sprites.height) * pixel)
     }
 }
@@ -97,7 +97,7 @@ struct ToolBar: View {
                 .font(.system(size: 10, weight: .bold, design: .monospaced))
             Text(s.toolDetail ?? "").font(.system(size: 10, design: .monospaced)).lineLimit(1)
         }
-        .foregroundStyle(paper)
+        .foregroundStyle(gold)
         .padding(.horizontal, 7).padding(.vertical, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(ink, in: RoundedRectangle(cornerRadius: 3))
@@ -110,7 +110,7 @@ struct ChefSide: View {
     var frame = 0
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Caption(text: "Claude Code", color: paper.opacity(0.6))
+            Caption(text: "Claude Code", color: gold)
             Spacer(minLength: 0)
             Chef(state: s.state, pixel: pixel, frame: frame)
             VStack(alignment: .leading, spacing: 1) {
@@ -130,11 +130,11 @@ struct SmallView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Caption(text: "Sessão", color: paper.opacity(0.6))
+                Caption(text: "Sessão", color: gold)
                 Spacer()
                 Chef(state: s.state, pixel: 1.5, frame: frame)
             }
-            Pct(value: s.sessionPct, size: 40, color: paper)
+            Pct(value: s.sessionPct, size: 40, color: gold)
             Group {
                 if let r = s.sessionResetsAt { Text("↻ ") + Text(r, style: .relative) } else { Text("sem sessão ativa") }
             }
@@ -208,8 +208,8 @@ struct LargeView: View {
                     ChefSide(s: s, pixel: min(4, (header - 2 * pad - 50) / CGFloat(Sprites.height)), frame: frame)
                     Spacer(minLength: 8)
                     VStack(alignment: .trailing, spacing: 0) {
-                        Caption(text: "Sessão", color: paper.opacity(0.6))
-                        Pct(value: s.sessionPct, size: min(52, header * 0.42), color: paper)
+                        Caption(text: "Sessão", color: gold)
+                        Pct(value: s.sessionPct, size: min(52, header * 0.42), color: gold)
                     }
                 }
                 .padding(pad)
