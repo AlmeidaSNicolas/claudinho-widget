@@ -43,10 +43,12 @@ enum Fmt {
     }
 }
 
-// Paleta "e-ink", fixa pra parecer o Kindle independente do tema do Mac.
-let ink = Color(red: 0.16, green: 0.16, blue: 0.16)
-let paper = Color(red: 0.91, green: 0.90, blue: 0.87)
-let faded = Color(red: 0.55, green: 0.55, blue: 0.53)
+// Paleta "meia-noite e ouro", fixa independente do tema do Mac.
+// O dourado só vai sobre o azul: no creme ele não tem contraste.
+let ink = Color(red: 0.08, green: 0.10, blue: 0.22)
+let paper = Color(red: 0.96, green: 0.93, blue: 0.83)
+let faded = Color(red: 0.42, green: 0.42, blue: 0.52)
+let gold = Color(red: 0.95, green: 0.75, blue: 0.27)
 
 struct Caption: View {
     let text: String

@@ -4,8 +4,8 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "docs/img")
-let inkNS = NSColor(red: 0.16, green: 0.16, blue: 0.16, alpha: 1)
-let paperColor = NSColor(red: 0.91, green: 0.90, blue: 0.87, alpha: 1)
+let inkNS = NSColor(red: 0.08, green: 0.10, blue: 0.22, alpha: 1)
+let paperColor = NSColor(red: 0.96, green: 0.93, blue: 0.83, alpha: 1)
 
 func demoSnapshot(tool: String?, detail: String?) -> Snapshot {
     var s = Snapshot()
@@ -50,7 +50,7 @@ func gif(_ state: ChefState, _ name: String, delay: Double = 0.8) {
     let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.gif.identifier as CFString, 2, nil)!
     CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
     for frame in 0..<2 {
-        let img = Sprites.image(state, frame: frame, pixel: 8, color: paperColor, template: false)
+        let img = Sprites.image(state, frame: frame, pixel: 8, color: NSColor(red: 0.95, green: 0.75, blue: 0.27, alpha: 1), template: false)
         CGImageDestinationAddImage(dest, cgImage(img, background: inkNS, pad: 16),
                                    [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: delay]] as CFDictionary)
     }
